@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { getStudents, deleteStudent } from '../services/api';
 
 const LIMIT = 5;
 const DEPARTMENTS = ['CSE', 'IT', 'ECE', 'EEE', 'MECH', 'CIVIL'];
 
 export default function Students() {
+  const location = useLocation();
+  const [notice, setNotice] = useState(location.state?.message || '');
   const [students, setStudents] = useState([]);
   const [pagination, setPagination] = useState({ total: 0, totalPages: 1 });
   const [search, setSearch] = useState('');
@@ -14,6 +17,12 @@ export default function Students() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(''), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
 
   // wait 400ms after typing, then search
   useEffect(() => {
@@ -57,6 +66,7 @@ export default function Students() {
     if (!window.confirm(`Delete ${student.name}?`)) return;
     try {
       await deleteStudent(student.id);
+      setNotice(`${student.name} deleted`);
       if (students.length === 1 && page > 1) {
         setPage(page - 1);
       } else {
@@ -75,6 +85,8 @@ export default function Students() {
         <p className="eyebrow">Records</p>
         <h2>Students</h2>
       </div>
+
+      {notice && <div className="notice">{notice}</div>}
 
       <div className="toolbar">
         <input
@@ -133,9 +145,12 @@ export default function Students() {
                 <td>{s.cgpa}</td>
                 <td><span className={`badge ${s.status}`}>{s.status}</span></td>
                 <td>
-                  <button className="btn-sm danger" onClick={() => handleDelete(s)}>
-                    Delete
-                  </button>
+                  <div className="row-actions">
+                    <Link className="btn-sm" to={`/students/${s.id}/edit`}>Edit</Link>
+                    <button className="btn-sm danger" onClick={() => handleDelete(s)}>
+                      Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

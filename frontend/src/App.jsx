@@ -3,6 +3,7 @@ import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import Registration from './pages/Registration';
+import EditStudent from './pages/EditStudent';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/students" element={<Students />} />
+            <Route path="/students/:id/edit" element={<EditStudent />} />
             <Route path="/registration" element={<Registration />} />
           </Routes>
         </main>
