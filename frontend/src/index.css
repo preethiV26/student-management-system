@@ -201,3 +201,88 @@ body {
   .content { padding: 20px; }
   .stats { grid-template-columns: 1fr; }
 }
+/* Students page */
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.input, .select {
+  font: inherit;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+
+.input { flex: 1; min-width: 220px; }
+
+.input:focus, .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(20, 135, 126, 0.15);
+}
+
+.table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #F8FBFA;
+  border-bottom: 1px solid var(--border);
+}
+
+td { padding: 14px 16px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #F8FBFA; }
+
+.cell-name { font-weight: 700; }
+.cell-sub { color: var(--muted); font-size: 12px; }
+.empty { text-align: center; color: var(--muted); padding: 40px; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.active { background: rgba(20, 135, 126, 0.12); color: var(--primary); }
+.badge.inactive { background: rgba(245, 165, 36, 0.18); color: #9A6200; }
+
+.btn-sm {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-sm:hover { border-color: var(--primary); color: var(--primary); }
+.btn-sm.danger:hover { border-color: #B3261E; color: #B3261E; }
+.btn-sm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.pagination-controls { display: flex; align-items: center; gap: 10px; }
