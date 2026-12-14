@@ -1,90 +1,130 @@
-# Student Management System
+# Student Management REST API
 
-A full stack web application to manage student records, built with **React.js, Node.js, Express.js and MySQL**.
+A RESTful API to manage student records, built with **Node.js, Express.js and MySQL**.
 
 ## Features
 
-- Dashboard with live student statistics
-- Register, view, edit and delete students (full CRUD)
-- Search by name, email or roll number, filter by department
-- Server-side pagination
-- Form validation on both the client and the server
+- Create, read, update and delete (CRUD) students
 - Soft delete (records are hidden, not removed from the database)
-- Secure backend: environment variables, parameterized SQL queries, Helmet, CORS
+- Search, filter, sort and pagination
+- Input validation with express-validator
+- Centralized error handling with proper HTTP status codes
+- Secure setup: environment variables, parameterized SQL queries, Helmet, CORS
+- MySQL connection pooling
 
 ## Tech Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React, Vite, React Router, CSS |
-| Backend | Node.js, Express.js, express-validator |
-| Database | MySQL (mysql2 connection pool) |
+Node.js, Express.js, MySQL (mysql2), express-validator, dotenv, helmet, cors, morgan, nodemon
 
 ## Project Structure
 
 ```
-student-management-system/
-├── backend/     Express REST API + MySQL
-└── frontend/    React app
+student-management-api/
+├── database/
+│   └── schema.sql
+├── src/
+│   ├── config/db.js
+│   ├── controllers/studentController.js
+│   ├── middleware/
+│   │   ├── errorHandler.js
+│   │   └── studentValidator.js
+│   ├── models/studentModel.js
+│   ├── routes/studentRoutes.js
+│   └── app.js
+├── .env.example
+├── package.json
+└── server.js
 ```
 
 ## Setup
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/preethiV26/student-management-system.git
-cd student-management-system
-```
-
-### 2. Backend
-
-```bash
-cd backend
-npm install
-```
-
-Create a `.env` file from `.env.example` and add your MySQL details:
-
-```
-PORT=5000
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=your_password_here
-DB_NAME=student_db
-```
-
-Create the database and table by running `backend/database/schema.sql` in MySQL Workbench, then:
-
-```bash
-npm run dev
-```
+1. Clone the repository
+   ```bash
+   git clone https://github.com/preethiV26/student-management-api.git
+   cd student-management-api
+   ```
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+3. Create a `.env` file from the example and add your MySQL password
+   ```bash
+   cp .env.example .env
+   ```
+4. Create the database and table by running `database/schema.sql` in MySQL Workbench or:
+   ```bash
+   mysql -u root -p < database/schema.sql
+   ```
+5. Start the server
+   ```bash
+   npm run dev
+   ```
 
 The API runs at `http://localhost:5000`.
-
-### 3. Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The app runs at `http://localhost:5173`.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/health` | Health check |
+| POST | `/api/students` | Register a new student |
 | GET | `/api/students` | List students (search, filter, sort, pagination) |
 | GET | `/api/students/:id` | Get a student by ID |
-| POST | `/api/students` | Register a new student |
 | PUT | `/api/students/:id` | Update a student |
 | DELETE | `/api/students/:id` | Soft delete a student |
 
-## Live Demo
+### Query parameters for `GET /api/students`
 
-Coming soon.
+| Param | Example | Description |
+|---|---|---|
+| `search` | `search=div` | Search by name, email or roll number |
+| `department` | `department=CSE` | Filter by department |
+| `year` | `year=3` | Filter by year |
+| `status` | `status=active` | Filter by status |
+| `sortBy` | `sortBy=cgpa` | Sort by id, name, cgpa, year, department, created_at |
+| `order` | `order=desc` | `asc` or `desc` |
+| `page` | `page=1` | Page number |
+| `limit` | `limit=10` | Items per page (max 100) |
+
+Example: `GET /api/students?department=CSE&sortBy=cgpa&order=desc&page=1&limit=5`
+
+## Sample Request
+
+`POST /api/students`
+
+```json
+{
+  "roll_number": "CS002",
+  "name": "Arun Kumar",
+  "email": "arun@example.com",
+  "phone": "9876500001",
+  "department": "ECE",
+  "year": 2,
+  "cgpa": 8.2,
+  "dob": "2005-03-14"
+}
+```
+
+## Sample Response
+
+```json
+{
+  "success": true,
+  "message": "Student created successfully",
+  "data": { "id": 2 }
+}
+```
+
+## HTTP Status Codes
+
+| Code | Meaning |
+|---|---|
+| 200 | Success |
+| 201 | Student created |
+| 400 | Validation failed / invalid JSON |
+| 404 | Student or route not found |
+| 409 | Duplicate roll number or email |
+| 500 | Server error |
 
 ## Author
 
